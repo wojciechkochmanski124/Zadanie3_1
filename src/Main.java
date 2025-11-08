@@ -28,7 +28,6 @@ public class Main {
                 System.out.println(liczba + " nie jest liczbą pierwszą.");
             }
 
-            // zapytanie o kontynuację
             System.out.print("Czy chcesz sprawdzić kolejną liczbę? (tak/nie): ");
             decyzja = scanner.next();
 
