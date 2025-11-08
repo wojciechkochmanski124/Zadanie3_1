@@ -1,42 +1,21 @@
-import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        String decyzja;
 
-        do {
-            System.out.print("Podaj liczbę całkowitą n (0 ≤ n ≤ 20): ");
+        System.out.println("=== Program TRZY-PIĘĆ ===");
+        System.out.println("Liczby od 1 do 100:");
 
-            // Sprawdzenie, czy użytkownik wpisał liczbę
-            while (!scanner.hasNextInt()) {
-                System.out.println("Błąd: musisz podać liczbę całkowitą!");
-                System.out.print("Podaj liczbę n (0 ≤ n ≤ 20): ");
-                scanner.next(); // odrzucenie błędnego wejścia
-            }
-
-            int n = scanner.nextInt();
-
-            // Sprawdzenie zakresu
-            if (n < 0 || n > 20) {
-                System.out.println("Błąd: liczba musi być w zakresie od 0 do 20!");
+        for (int i = 1; i <= 100; i++) {
+            if (i % 3 == 0 && i % 5 == 0) {
+                System.out.println("TRZY-PIĘĆ");
+            } else if (i % 3 == 0) {
+                System.out.println("TRZY");
+            } else if (i % 5 == 0) {
+                System.out.println("PIĘĆ");
             } else {
-                // Obliczanie silni iteracyjnie
-                long silnia = 1;
-                for (int i = 1; i <= n; i++) {
-                    silnia *= i;
-                }
-
-                System.out.println(n + "! = " + silnia);
+                System.out.println(i);
             }
+        }
 
-            // Zapytanie o kontynuację
-            System.out.print("\nCzy chcesz obliczyć silnię dla innej liczby? (tak/nie): ");
-            decyzja = scanner.next();
-
-        } while (decyzja.equalsIgnoreCase("tak")); // kontynuacja tylko przy 'tak' lub 'Tak'
-
-        System.out.println("\nProgram zakończony. Do zobaczenia!");
-        scanner.close();
+        System.out.println("\nProgram zakończony.");
     }
 }
