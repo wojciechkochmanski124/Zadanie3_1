@@ -6,34 +6,37 @@ public class Main {
         String decyzja;
 
         do {
-            System.out.print("Podaj liczbę: ");
-            int liczba = scanner.nextInt();
+            System.out.print("Podaj pierwszą liczbę (całkowitą, parzystą, różną od zera, w zakresie <-10;10>): ");
+            int a = scanner.nextInt();
 
-            boolean pierwsza = true;
+            System.out.print("Podaj drugą liczbę (całkowitą, parzystą, różną od zera, w zakresie <-10;10>): ");
+            int b = scanner.nextInt();
 
-            if (liczba <= 1) {
-                pierwsza = false; // liczby <=1 nie są pierwsze
+            // Sprawdzenie poprawności danych
+            if (a == 0 || b == 0) {
+                System.out.println("Błąd: liczby nie mogą być równe zero!");
+            } else if (a % 2 != 0 || b % 2 != 0) {
+                System.out.println("Błąd: obie liczby muszą być parzyste!");
+            } else if (a < -10 || a > 10 || b < -10 || b > 10) {
+                System.out.println("Błąd: liczby muszą być w zakresie od -10 do 10!");
             } else {
-                for (int i = 2; i <= Math.sqrt(liczba); i++) {
-                    if (liczba % i == 0) {
-                        pierwsza = false;
-                        break;
-                    }
+                // Porównanie, jeśli wszystko OK
+                if (a > b) {
+                    System.out.println("Większa liczba to: " + a);
+                } else if (b > a) {
+                    System.out.println("Większa liczba to: " + b);
+                } else {
+                    System.out.println("Liczby są równe.");
                 }
             }
 
-            if (pierwsza) {
-                System.out.println(liczba + " jest liczbą pierwszą.");
-            } else {
-                System.out.println(liczba + " nie jest liczbą pierwszą.");
-            }
-
-            System.out.print("Czy chcesz sprawdzić kolejną liczbę? (tak/nie): ");
+            // Zapytanie o kontynuację
+            System.out.print("\nCzy chcesz porównać kolejne liczby? (tak/nie): ");
             decyzja = scanner.next();
 
-        } while (decyzja.equalsIgnoreCase("tak")); // działa dla 'tak' lub 'Tak'
+        } while (decyzja.equalsIgnoreCase("tak")); // kontynuacja tylko gdy 'tak' lub 'Tak'
 
-        System.out.println("Program zakończony. Do zobaczenia!");
+        System.out.println("\nProgram zakończony. Do zobaczenia!");
         scanner.close();
     }
 }
